@@ -22,9 +22,12 @@ npm run build
 npm run deploy
 ```
 
-## Cloudflare 자동 배포 연동
+## GitHub Actions 자동 배포 설정
 
-Cloudflare 대시보드(`Workers & Pages` → `passport-photo-crop` → `Settings` → `Build`)에서 이 GitHub 저장소(`main` 브랜치)를 연결하면 `git push`마다 자동 빌드·배포됩니다.
+`main` 브랜치에 푸시하면 `.github/workflows/deploy.yml`이 자동으로 빌드 및 Cloudflare 배포를 실행합니다.
 
-- **Build command**: `npm run build`
-- **Deploy command**: `npx wrangler deploy`
+1. Cloudflare 대시보드(`My Profile` → `API Tokens` → `Create Token`)에서 **Edit Cloudflare Workers** 템플릿으로 API 토큰을 발급합니다.
+2. GitHub 저장소(`Settings` → `Secrets and variables` → `Actions` → `New repository secret`)에 아래 시크릿을 등록합니다.
+   - Name: `CLOUDFLARE_API_TOKEN`
+   - Secret: 발급받은 Cloudflare API 토큰
+3. 이후 `git push` 또는 GitHub `Actions` 탭의 **Run workflow**로 자동 배포가 실행됩니다.
